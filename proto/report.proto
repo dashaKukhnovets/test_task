@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package report;
+
+option go_package = "github.com/screening-platform/report-service/proto";
+
+service ReportService {
+  rpc GenerateReport(ReportRequest) returns (ReportResponse);
+}
+
+message ReportRequest {
+  string from = 1;
+  string to = 2;
+}
+
+message ReportResponse {
+  bytes pdf = 1;
+}

@@ -1,0 +1,49 @@
+<div class="canvas-toolbar">
+  <button
+    type="button"
+    mat-stroked-button
+    (click)="setMode('draw')"
+    [class.active]="mode() === 'draw'"
+  >
+    Draw
+  </button>
+  <button
+    type="button"
+    mat-stroked-button
+    (click)="setMode('select')"
+    [class.active]="mode() === 'select'"
+  >
+    Select
+  </button>
+  <button
+    type="button"
+    mat-stroked-button
+    color="warn"
+    (click)="deleteSelected()"
+    [disabled]="!selectedId()"
+  >
+    Delete
+  </button>
+</div>
+
+<p class="hint" role="status" aria-live="polite">{{ hintText() }}</p>
+
+<div class="canvas-container" #container>
+  <img
+    #image
+    [src]="imageUrl(character().image)"
+    [alt]="character().name"
+    (load)="onImageLoad()"
+    referrerpolicy="no-referrer"
+    draggable="false"
+  />
+  <canvas
+    #canvas
+    [style.cursor]="cursor()"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+    (dblclick)="onDoubleClick($event)"
+  ></canvas>
+</div>

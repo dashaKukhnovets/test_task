@@ -1,0 +1,101 @@
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis/redis-stack:latest
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  service-a:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.service-a
+    ports:
+      - '3000:3000'
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/screening
+      REDIS_URL: redis://redis:6379
+      SERVICE_A_PORT: 3000
+      DATA_DIR: /app/data
+      NODE_ENV: production
+      SERVICE_A_URL: http://service-a:3000/api
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - service_a_data:/app/data
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000/api/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  service-b:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.service-b
+    ports:
+      - '3001:3001'
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/screening
+      REDIS_URL: redis://redis:6379
+      SERVICE_B_PORT: 3001
+      GRPC_REPORT_URL: report-service:50051
+      NODE_ENV: production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      report-service:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3001/api/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  report-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.report-service
+    ports:
+      - '50051:50051'
+    environment:
+      REDIS_URL: redis://redis:6379
+      GRPC_PORT: 50051
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - '4200:80'
+    depends_on:
+      service-a:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
+  service_a_data:

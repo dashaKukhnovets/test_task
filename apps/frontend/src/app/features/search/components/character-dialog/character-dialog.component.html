@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>{{ data.name }}</h2>
+<mat-dialog-content>
+  <dl class="meta">
+    <div class="meta-item">
+      <dt>Status</dt>
+      <dd>{{ data.status }}</dd>
+    </div>
+    <div class="meta-item">
+      <dt>Species</dt>
+      <dd>{{ data.species }}</dd>
+    </div>
+    <div class="meta-item">
+      <dt>Gender</dt>
+      <dd>{{ data.gender }}</dd>
+    </div>
+    <div class="meta-item">
+      <dt>Origin</dt>
+      <dd>{{ data.origin.name }}</dd>
+    </div>
+    <div class="meta-item">
+      <dt>Location</dt>
+      <dd>{{ data.location.name }}</dd>
+    </div>
+    <div class="meta-item">
+      <dt>Episodes</dt>
+      <dd>{{ data.episode.length }}</dd>
+    </div>
+  </dl>
+  <sp-polygon-canvas [character]="data" />
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

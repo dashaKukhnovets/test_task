@@ -1,0 +1,17 @@
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>Search Rick and Morty characters</mat-label>
+  <mat-icon matPrefix>search</mat-icon>
+  <input matInput [formControl]="searchControl" [matAutocomplete]="auto" />
+  <mat-hint>Enter at least 2 characters to search</mat-hint>
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    (optionSelected)="onSuggestionSelected($event.option.value)"
+  >
+    @for (suggestion of suggestions(); track suggestion.id) {
+      <mat-option [value]="suggestion.text">
+        {{ suggestion.text }}
+        <span class="usage">({{ suggestion.usageCount }}x)</span>
+      </mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>

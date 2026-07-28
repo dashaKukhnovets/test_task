@@ -1,0 +1,26 @@
+{
+  "name": "shared-nest-common",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/nest-common/src",
+  "projectType": "library",
+  "tags": ["type:lib", "scope:backend"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared/nest-common",
+        "main": "libs/shared/nest-common/src/index.ts",
+        "tsConfig": "libs/shared/nest-common/tsconfig.lib.json",
+        "assets": ["libs/shared/nest-common/*.md"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/shared/nest-common/jest.config.cts"
+      }
+    }
+  }
+}

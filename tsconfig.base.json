@@ -1,0 +1,41 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "paths": {
+      "@screening-platform/shared-config": [
+        "./libs/shared/config/src/index.ts"
+      ],
+      "@screening-platform/shared-database": [
+        "./libs/shared/database/src/index.ts"
+      ],
+      "@screening-platform/shared-redis": ["./libs/shared/redis/src/index.ts"],
+      "@screening-platform/shared-dto": ["./libs/shared/dto/src/index.ts"],
+      "@screening-platform/shared-interfaces": [
+        "./libs/shared/interfaces/src/index.ts"
+      ],
+      "@screening-platform/shared-logging": [
+        "./libs/shared/logging/src/index.ts"
+      ],
+      "@screening-platform/shared-utilities": [
+        "./libs/shared/utilities/src/index.ts"
+      ],
+      "@screening-platform/shared-nest-common": [
+        "./libs/shared/nest-common/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

@@ -1,0 +1,61 @@
+# compiled output
+dist
+tmp
+out-tsc
+
+# dependencies
+node_modules
+.pnpm-store
+
+# secrets / local env (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# logs & coverage
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/coverage
+/libpeerconnection.log
+/connect.lock
+/.sass-cache
+/typings
+testem.log
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Nx / Angular caches
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+.angular
+
+# local tooling (portable protoc, etc.)
+.tools/
+
+# runtime data exports (service-a DATA_DIR when run locally)
+/data
+apps/*/data
+
+.claude/worktrees
+.claude/settings.local.json

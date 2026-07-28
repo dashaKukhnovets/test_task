@@ -1,0 +1,49 @@
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (error()) {
+  <div class="state error">
+    <p>{{ error() }}</p>
+    <button mat-stroked-button color="primary" (click)="retry()">Retry</button>
+  </div>
+} @else if (!loading() && currentQuery() && results().length === 0) {
+  <div class="state empty">
+    <p>No characters found for "{{ currentQuery() }}"</p>
+  </div>
+} @else if (results().length > 0) {
+  <p class="results-count">{{ total() }} results</p>
+  <cdk-virtual-scroll-viewport
+    itemSize="72"
+    minBufferPx="288"
+    maxBufferPx="576"
+    class="viewport"
+    (scrolledIndexChange)="onScroll($event)"
+  >
+    <div
+      class="result-row"
+      *cdkVirtualFor="let item of results(); trackBy: trackById; templateCacheSize: 0"
+      role="button"
+      tabindex="0"
+      (click)="openDialog(item)"
+      (keydown.enter)="openDialog(item)"
+    >
+      <img
+        class="avatar"
+        [spAvatarSrc]="item.image"
+        [alt]="item.name"
+        width="40"
+        height="40"
+        decoding="async"
+        referrerpolicy="no-referrer"
+      />
+      <div class="meta">
+        <span class="title">{{ item.name }}</span>
+        <span class="subtitle">{{ item.species }} · {{ item.status }}</span>
+      </div>
+    </div>
+  </cdk-virtual-scroll-viewport>
+  @if (loadingMore()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+}
