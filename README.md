@@ -65,13 +65,12 @@ scripts/             Seed helpers
 
 ## Frontend Features
 
-- Typeahead search (300ms debounce, `switchMap`) with HTTP interceptor + NgRx result cache and Service A in-memory TTL
+- Typeahead search (300ms debounce, `switchMap`) with NgRx-managed result state
 - CDK virtual scroll with infinite pagination (50 / page)
-- Past queries in NgRx Entity + localStorage (prefix / token suggestions)
+- Past queries in NgRx Entity with prefix / token suggestions
 - Character dialog with canvas polygon annotation:
   - draw (double-click to close), move, rotate, resize, delete
-  - coordinates stored normalized 0–1
-  - polygons hydrated from localStorage
+  - coordinates stored normalized 0–1 so polygons scale with the image
 
 ## Backend Features
 
@@ -95,8 +94,8 @@ scripts/             Seed helpers
 ## Design Decisions
 
 1. **Service A as BFF** — browser never hits the public API; search runs on indexed Mongo
-2. **Layered caches** — debounce/switchMap, 5m HTTP GET cache, NgRx search cache, Service A Map TTL
-3. **Normalized polygons** — 0–1 coords redraw cleanly under ResizeObserver
+2. **Keep the frontend simple** — debounce/switchMap handle request churn, while NgRx keeps the current paginated search state
+3. **Normalized polygons** — 0–1 coords redraw cleanly under `ResizeObserver`
 4. **Event-driven logs** — Redis Pub/Sub keeps Service A and B decoupled
 5. **gRPC for PDF** — chart/PDF work stays in Go; Service B exposes REST
 
